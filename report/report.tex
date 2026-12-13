@@ -25,17 +25,9 @@
             {Following on from an internship at IMREDD, Nice, May to August 2025}
 
 \begin{keybox}
-\textbf{In short.} At the AtmoSud station on the Promenade des Anglais, nitrogen dioxide (NO$_2$), the traffic
-pollutant par excellence, fell from $37.1$ to $18.3$~µg/m$^3$ as an annual mean between 2019 and 2026. At equal
-weather, it falls by \textbf{10\% per year}, even though traffic on the A8 motorway at Nice keeps rising ($+1.9\%$
-between 2023 and 2024). The first lockdown of 2020 serves as a natural experiment: NO$_2$ dropped by
-\textbf{57\%}, fine particles did not fall, and ozone rose by 16\%. Traffic therefore explains at least 57\% of
-the measured NO$_2$. The SARIMAX model forecasts \textbf{$11.9$~µg/m$^3$ in 2030} (95\% interval: $9.1$ to
-$15.3$), below the future EU limit of 20~µg/m$^3$ but still above the WHO guideline (10~µg/m$^3$). An
-advection-diffusion equation calibrated on the measurements shows that the \emph{timing} of emissions matters as
-much as their volume: by shifting deliveries to the hours when the air is best renewed, a linear programme
-reduces the exposure of Promenade residents by \textbf{37\%} and that of residents of an inner street by
-\textbf{12\%}, without a single vehicle fewer on the road.
+\textbf{In short.} This 2026 open-data study builds on my May--August 2025 internship at IMREDD. It uses observations from 2 January 2019 through 22 November 2026. On the Promenade des Anglais, mean NO$_2$ fell from 37.1~µg/m$^3$ in 2019 to 18.3~µg/m$^3$ in the available part of 2026. The estimated weather-adjusted decline is about 10\% per year. During the first lockdown, NO$_2$ fell by 57\%. Several activities changed at once, so this decline cannot be attributed entirely to traffic.
+
+Rescheduling the same delivery volume within the 5~am to 10~pm window reduces simulated exposure to local emissions near homes by \textbf{36.7\%}. Simulated mean roadside NO$_2$ increases by \textbf{8.1\%}. The baseline assumes deliveries account for 30\% of local road traffic NO$_x$ emissions.
 \end{keybox}
 
 %=============================================================
@@ -277,7 +269,7 @@ range $T_{\max} - T_{\min}$ (a clear, calm sky gives a large range and a stable 
 added, $C^{(1)}_d$ (17 March -- 10 May 2020) and $C^{(2)}_d$ (30 October -- 14 December 2020). The effect of the
 first lockdown is $e^{\hat c_1} - 1$.
 
-If traffic accounts for a share $s$ of NO$_2$ and the lockdown reduced it by a fraction $f \le 1$, the observed drop
+Suppose other sources stay constant. If traffic accounts for a share $s$ of NO$_2$ and the lockdown reduced it by a fraction $f \le 1$, the observed drop
 is $\Delta = s f$. Since $f \le 1$, a lower bound follows without knowing $f$:
 \begin{equation}
 s \;\ge\; \Delta .
@@ -455,7 +447,7 @@ an air layer that is settling. Right: monthly profile (2021-2026).}
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
-\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.6cm}, width=0.5\linewidth, height=5.2cm]
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.6cm}, width=0.49\linewidth, height=5.2cm]
 \nextgroupplot[xlabel={Day of the week}, ylabel={Weekly component $S^{(168)}$}, xmin=0, xmax=168,
   xtick={12,36,...,156}, xticklabels={Mon,Tue,Wed,Thu,Fri,Sat,Sun}, extra x ticks={24,48,...,144},
   extra x tick labels={}, extra x tick style={grid=major, tick style={draw=none}}]
@@ -534,8 +526,7 @@ other hand, did not fall ($+10\%$ effect at the Promenade, not significant) and 
 less ozone destroyed. The second, looser lockdown left almost no trace ($-3\%$).
 
 \begin{keybox}
-\textbf{Key point.} Traffic explains \textbf{at least 57\%} of the NO$_2$ measured at the side of the Promenade.
-Reducing or shifting flows acts strongly on NO$_2$, little on fine particles, and can raise ozone.
+\textbf{Key point.} The 57\% decline would bound the traffic contribution only if other sources had remained constant. The lockdown observations cannot establish that assumption.
 \end{keybox}
 
 \begin{figure}[htbp]
@@ -559,12 +550,9 @@ Reducing or shifting flows acts strongly on NO$_2$, little on fine particles, an
 
 \subsection{Forecast of flows and pollution up to 2030}
 
-The SARIMAX model estimates a slope of $-9.7\%$ per year, a month-to-month memory $\phi = 0.59$ and an annual
-seasonality $\Phi = 0.30$. In validation, over the 21 measured months of 2025-2026, its mean absolute error is
-\textbf{1.0~µg/m$^3$}, against 2.4~µg/m$^3$ for the ``same month last year'' forecast, with a bias of
-$-0.36$~µg/m$^3$. Extended, the series gives an annual mean of $16.3$~µg/m$^3$ in 2027 and \textbf{11.9~µg/m$^3$ in
-2030}, with a 95\% interval of $9.1$ to $15.3$~µg/m$^3$ (figure~\ref{fig:forecast}). The share of days above the WHO
-daily guideline has already fallen from 93\% in 2019 to 3\% in 2026.
+The SARIMAX model estimates an annual slope of $-9.4\%$, with $\phi=0.48$ and $\Phi=0.06$. The full and training fits converged in 75 and 82 iterations. The original 50-iteration limit was insufficient in the verification environment. This revises the 2030 projection from 11.9 to \textbf{12.3~µg/m$^3$}.
+
+Across the 21 available test months in 2025 and 2026, mean absolute error is 1.06~µg/m$^3$ with a bias of $-0.36$~µg/m$^3$. Only 16 months have a reading one year earlier. On those same 16 months, the model error is \textbf{0.93~µg/m$^3$} compared with 2.41~µg/m$^3$ for the seasonal baseline. The 2027 forecast averages 16.5~µg/m$^3$. In 2030, the monthly 95\% interval endpoints average 9.7 and 15.4~µg/m$^3$ (figure~\ref{fig:forecast}). These averages do not form an annual confidence interval. The proportion of observed days above the WHO daily guideline fell from 93\% in 2019 to 3\% in the available part of 2026.
 
 On the flow side, extending the growth observed on the A8, traffic would be 12\% higher in 2030 than in 2024
 (figure~\ref{fig:flows}). Pollution falls nonetheless, but more and more slowly in absolute terms, and the last step
@@ -642,8 +630,7 @@ emission profile is almost zero between 3 and 6~am, rises from 8~am, peaks betwe
 evening. Daytime emissions (7~am -- 8~pm) are 2.9 times those at night. The model attributes a large part of the 7~pm
 peak not to extra traffic but to the breeze switch and the settling of the boundary layer: the air stagnates just as the
 city goes home. According to the model, the Promenade itself produces \textbf{40\%} of the NO$_2$ measured at its side;
-the background, which contains traffic from the rest of the city, accounts for the rest. This figure is compatible with
-the lockdown bound ($\ge 57\%$ for total traffic). Figure~\ref{fig:section} shows the plume: at 2~pm, the breeze pushes
+the background, which contains traffic from the rest of the city, accounts for the rest. This estimate covers the local contribution only. Figure~\ref{fig:section} shows the plume: at 2~pm, the breeze pushes
 it a kilometre into the city; at 7~pm, the calm air keeps it concentrated around the road.
 
 \begin{figure}[htbp]
@@ -730,7 +717,7 @@ a single vehicle, simply shifting deliveries reduces the exposure of Promenade r
 hours, by \textbf{37\%} with hours extended to 5~am -- 10~pm and by 39\% with night deliveries. For the inner street, the
 gain is \textbf{12\%}, whatever the authorised slot, because the optimum lies in the middle of the day. The result is
 robust: with $K_0 = 15$ or $60$~m$^2$/s and a lifetime of 1 to 4~hours, the gain on the Promenade stays between 33 and
-38\%; it is proportional to the delivery share $\varphi$ (25\% for $\varphi = 0.2$, 50\% for $\varphi = 0.4$).
+38\%; it varies with the delivery share $\varphi$ (24.4\% for $\varphi = 0.2$, 48.6\% for $\varphi = 0.4$).
 
 \begin{table}[htbp]
 \centering\small
@@ -742,7 +729,7 @@ Authorised slot & Hours used & Residents' exposure & Mean NO$_2$ at the station 
 \midrule
 \multicolumn{4}{@{}l}{\emph{Promenade (sea on one side)}}\\
 6~am -- 8~pm & 6-8~am, noon-2~pm, 7~pm & $-29\%$ & $+2\%$ \\
-5~am -- 10~pm & 5-8~am, 7-9~pm & $-37\%$ & $+8\%$ \\
+5~am -- 10~pm & 5-8~am, 7-9~pm & $-36.7\%$ & $+8.1\%$ \\
 Round the clock & midnight-6~am & $-39\%$ & $+6\%$ \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Inner street (inhabited on both sides)}}\\
@@ -783,47 +770,39 @@ vehicles for the morning and evening slots.
 \FloatBarrier
 \subsection{Scenarios for 2030}
 
-The trend forecast is combined with the minimum traffic share derived from the lockdown ($s \ge 0.57$): a cut of $x\%$
-in traffic emissions lowers NO$_2$ by at least $0.57\,x\%$.
+The scenarios assume a traffic share of $s=0.57$. Under proportional scaling, a cut of $x\%$ in road emissions reduces NO$_2$ by $0.57\,x\%$. This is a conditional calculation. It cannot establish a causal effect.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Expected mean NO$_2$ in 2030 at the Promenade depending on the levers (cautious bound $s = 0.57$).}
+\caption{Expected mean NO$_2$ in 2030 at the Promenade depending on the levers (assumed share $s = 0.57$).}
 \label{tab:scen}
 \begin{tabular}{@{}lccc@{}}
 \toprule
 Scenario & \shortstack{Emission\\cut} & \shortstack{NO$_2$ 2030\\(µg/m$^3$)} & \shortstack{Gap to WHO\\guideline} \\
 \midrule
-Trend (SARIMAX) & -- & $11.9$ & $+1.9$ \\
-Modal shift (10\% fewer cars) & $7\%$ & $11.5$ & $+1.5$ \\
-Half of deliveries electric & $15\%$ & $10.9$ & $+0.9$ \\
-Both combined & $21\%$ & $10.5$ & $+0.5$ \\
+Trend (SARIMAX) & -- & $12.3$ & $+2.3$ \\
+Modal shift (10\% fewer cars) & $7\%$ & $11.8$ & $+1.8$ \\
+Half of deliveries electric & $15\%$ & $11.2$ & $+1.2$ \\
+Both combined & $21\%$ & $10.8$ & $+0.8$ \\
 \bottomrule
 \end{tabular}
 
 \smallskip
-{\footnotesize In addition, for the same volume, deliveries at the optimal hours reduce residents' exposure by 37\%
+{\footnotesize Separate scheduling scenario at fixed volume. Simulated local exposure falls by 37\%
 (Promenade) or 12\% (inner street).}
 \end{table}
 
 \begin{keybox}
-\textbf{Key point.} In 2030, the trend alone brings NO$_2$ on the Promenade down to $11.9$~µg/m$^3$, half the new EU
-limit. Reaching the WHO guideline requires combining levers: fewer cars, clean deliveries, and deliveries at the right
-hours, which reduce the actual exposure of residents far more than the mean measured at the roadside.
+\textbf{Key point.} Extending the trend gives 12.3~µg/m$^3$ in 2030. The combined measures give 10.8~µg/m$^3$ in this scenario. Rescheduling has a different objective. In the 5~am to 10~pm scenario, simulated local exposure near homes falls while simulated mean roadside NO$_2$ rises.
 \end{keybox}
 
 %=============================================================
 \FloatBarrier
 \section{Conclusion and limitations}
 
-\textbf{Conclusion.} Open data make it possible to answer the question with figures. Transport flows imprint their
-rhythm on NO$_2$ in Nice: a dominant daily cycle, a Sunday dip, a collapse during the lockdown. Traffic explains at least
-57\% of roadside NO$_2$. Pollution falls by 10\% per year at equal weather while flows rise, thanks to technical progress,
-and should reach 12~µg/m$^3$ in 2030. To go further without penalising economic activity, the cheapest lever is
-\emph{temporal}: by combining a transport PDE with a linear programme, we show that organising deliveries according to the
-breeze and the height of the air layer reduces residents' exposure by 12 to 37\% depending on the configuration, without
-a single vehicle fewer. The operational recommendation is twofold: extend delivery hours on coastal roads, where the land
-breeze carries pollution out to sea, and favour the middle of the day in inner streets.
+\textbf{Conclusion.} The two daily peaks in NO$_2$, the Sunday dip and the lockdown decline suggest a link between mobility and pollution. The model estimates an annual weather-adjusted decline of 10\%. The 2030 projection of 12.3~µg/m$^3$ depends on this trend continuing.
+
+The simulation reveals a trade-off. On the Promenade, the 5~am to 10~pm window cuts local exposure near homes by 36.7\% while increasing mean roadside NO$_2$ by 8.1\%. On the inland street both indicators fall. A field trial should compare building-front and roadside concentrations under similar weather conditions and record noise and delivery volumes.
 
 \textbf{Limitations.} They are real and should be stated frankly.
 \begin{itemize}
@@ -849,4 +828,27 @@ These limitations point to natural next steps: hourly traffic counts from the Me
 two-dimensional street-canyon model, and a multi-objective optimisation that adds noise and the cost of night work to
 exposure.
 
+\clearpage
+\section*{Appendix. Checking the simulation and designing a trial in Nice}
+\textit{Proposed protocol based on the 2026 study. The simulation did not involve changing actual delivery hours.}
+\subsection*{Reconstruct the baseline}
+The baseline distributes deliveries between 6~am and 8~pm in proportion to estimated road emissions. Deliveries account for an assumed 30\% of local road traffic NO$_x$ emissions. Check three constraints before comparing solutions. Total volume must stay constant, no hour may take more than 15\% of deliveries, and hourly road emissions must stay at or below their original peak.
+\subsection*{Check the direction of change}
+The \texttt{results.json} file stores gains as $g=1-I_{\rm scenario}/I_{\rm baseline}$. To read the signed percentage change, compute $-100g$. The two columns below have different denominators.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Delivery window & Local exposure near homes & Roadside NO$_2$\\
+\midrule
+6~am -- 8~pm & $-29.0\%$ & $+1.7\%$ \\
+5~am -- 10~pm & $-36.7\%$ & $+8.1\%$ \\
+24 hours & $-39.4\%$ & $+6.2\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The first column averages the local traffic contribution across the residential area and over 24 hours. Every position receives the same weight regardless of population. The second refers to simulated mean concentration at the sensor, including urban background. A change in the first column cannot describe the dose inhaled by an individual.
+\subsection*{Assess sensitivity}
+For the 5~am to 10~pm window, simulated local exposure falls by 24.4\% if deliveries account for 20\% of emissions and by 48.6\% if they account for 40\%. Field measurements of this share would narrow the uncertainty around the expected gain.
+\subsection*{Run a trial before scaling up}
+Count delivery vehicles by hour and measure NO$_2$ at building fronts and the roadside at the same time. Match trial days with control days of the same type under similar wind conditions. Monitor noise and actual delivery volume. Evaluate any reduction near homes alongside shifts in exposure to other locations and times.
 \end{document}

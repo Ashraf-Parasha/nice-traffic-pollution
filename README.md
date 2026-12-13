@@ -4,7 +4,7 @@
 > Development (IMREDD) in Nice, from May to August 2025. The data, calculations and results presented here
 > were produced after the internship, from open data.
 
-**How can transport and logistics flows in Nice be optimised while reducing air pollution?**
+**How can Nice optimise transport and logistics flows while reducing air pollution?**
 Time series · advection-diffusion PDE · inverse problem · linear optimisation · Python, statsmodels, SciPy, Manim
 
 ![NO₂ on the Promenade des Anglais, observed and forecast, and hourly profile](figures/no2_promenade.png)
@@ -13,19 +13,13 @@ Time series · advection-diffusion PDE · inverse problem · linear optimisation
 
 📄 [PDF report (15 pages)](nice_traffic_pollution_report.pdf) · 🎬 [Explainer video (3 min 14)](video/nice_traffic_pollution_video.mp4) · 🇫🇷 [French version of this project](https://github.com/Ashraf-Parasha/flux-pollution-nice)
 
-## Research question
+## From the internship to the open-data study
 
-The question of my internship at IMREDD (Nice, May to August 2025), revisited here with open data. Traffic on the A8 motorway is
-rising, so are deliveries in the city, and the Promenade des Anglais runs along the sea with a breeze that changes
-direction during the day. **Can we measure the share of traffic in pollution, forecast its trend, and reduce the
-exposure of residents without taking vehicles off the road?**
+My 2025 internship at IMREDD focused on transport flows. In 2026 I returned to the question using open data. I tested how changing delivery times could affect exposure along the Promenade des Anglais while keeping delivery volume constant.
 
-## One-line answer
+## Main finding
 
-NO₂ on the Promenade has been **halved since 2019** (37.1 → 18.3 µg/m³), about −10% per year at equal weather,
-despite rising traffic. The 2020 lockdown shows that traffic accounts for **at least 57%** of roadside NO₂. And
-simply **shifting deliveries to the hours when the air disperses best** reduces residents' exposure by **37%** on
-the Promenade, without removing a single vehicle.
+In the simulation, rescheduling deliveries between **5 am and 10 pm** reduces exposure to local emissions near homes by **36.7%**. Over the same period, average NO₂ at the roadside monitor **rises by 8.1%**. The measures cover different locations and sources. A field trial should track both before recommending changes to delivery times.
 
 ## Data and sources (free, no registration)
 
@@ -37,7 +31,7 @@ the Promenade, without removing a single vehicle.
   Transport), via the `Pat0beur/Dataset` mirror.
 - **Activities and roads**: [Overture Maps](https://overturemaps.org) (open licence).
 
-Since no hourly traffic count for Nice is openly published, traffic is read through NO₂.
+The dataset contains no local hourly traffic counts on the Promenade. NO₂ is an indirect indicator of traffic and also depends on weather and emissions per vehicle.
 
 ## Method
 
@@ -55,13 +49,17 @@ Since no hourly traffic count for Nice is openly published, traffic is read thro
 
 | Indicator | Value |
 |---|---|
-| Annual NO₂, Promenade des Anglais station | 37.1 µg/m³ (2019) → **18.3 µg/m³** (2026) |
-| Trend at constant weather | **−10.1% per year** (95% CI: −8.9 to −11.2%) |
-| A8 traffic at Nice (TMJA 2024) | 83,427 vehicles/day, +1.9% in one year |
-| Effect of the first 2020 lockdown | NO₂ −57%, PM2.5 not significant, ozone +16% |
-| Traffic share of roadside NO₂ | at least 57% |
-| SARIMAX forecast for 2030 | 11.9 µg/m³ (95% CI: 9.1 to 15.3); MAE 1.0 against 2.4 for the naive forecast |
-| Deliveries at optimal hours (same volume) | exposure **−37%** (Promenade), −12% (inner street) |
+| Mean NO₂ at the Promenade station | 37.1 µg/m³ in 2019 and **18.3 µg/m³** for the available part of 2026 through 22 November |
+| Weather-adjusted trend | **−10.1% per year** (95% interval from −11.2% to −8.9%) |
+| Daily traffic on the A8 near Nice in 2024 | 83,427 vehicles per day, up 1.9% year on year |
+| First lockdown in 2020 | NO₂ fell by 57%, PM₂.₅ showed no significant change and ozone rose by 16% |
+| Traffic share of roadside NO₂ | The scenarios assume 57%. Several activities slowed simultaneously during lockdown. |
+| SARIMAX projection for 2030 | **12.3 µg/m³** if the trend continues, or 10.8 µg/m³ under the combined scenario |
+| Deliveries from 5 am to 10 pm on the Promenade | **−36.7%** local exposure near homes and **+8.1%** roadside NO₂ |
+
+### Forecast validation
+
+The two SARIMAX fits converged after 75 and 82 iterations. The script stops if either fit fails to converge. Mean absolute error was 1.06 µg/m³ across the 21 available test months in 2025 and 2026. Only 16 had an observation one year earlier. On these **16 matched months**, the model error was **0.93 µg/m³**, compared with **2.41 µg/m³** when using the previous year’s value.
 
 ![Activities and road network of Nice](figures/activity_map.png)
 
@@ -78,7 +76,8 @@ Details in part 6 of the report.
 
 ```bash
 pip install -r requirements.txt
-python download.py      # data -> data/ (re-running = update of the missing days)
+# Use the supplied observations through 22 November 2026.
+# Run python download.py only to refresh the data for a new study.
 python series.py        # time series -> results.json, tables/, report/data/
 python pde_optim.py     # PDE, inverse problem, optimisation (about 1 min)
 python scenarios.py     # 2030 scenarios, figures/activity_map.pdf
