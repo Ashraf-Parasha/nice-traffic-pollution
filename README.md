@@ -1,115 +1,32 @@
-# Traffic, Logistics and Air Pollution in Nice
+# Optimising transport flows and air quality in Nice
 
-> **A follow-up to my internship** at the Mediterranean Institute for Risk, Environment and Sustainable
-> Development (IMREDD) in Nice, from May to August 2025. The data, calculations and results presented here
-> were produced after the internship, from open data.
+## IMREDD internship — 2025
 
-**How can Nice optimise transport and logistics flows while reducing air pollution?**
-Time series · advection-diffusion PDE · inverse problem · linear optimisation · Python, statsmodels, SciPy, Manim
+**May–August 2025 · Nice**
 
-![NO₂ on the Promenade des Anglais, observed and forecast, and hourly profile](figures/no2_promenade.png)
+During my internship I mapped journeys, studied seasonal traffic patterns and modelled how transport relates to pollution. The first section of the [PDF report](nice_traffic_pollution_report.pdf) covers these assignments.
 
-<sub>The gaps in the curve are interruptions of the monitoring station, left as they are.</sub>
+## Independent study in 2026
 
-📄 [PDF report (15 pages)](nice_traffic_pollution_report.pdf) · 🎬 [Explainer video (3 min 14)](video/nice_traffic_pollution_video.mp4) · 🇫🇷 [French version of this project](https://github.com/Ashraf-Parasha/flux-pollution-nice)
+**How can Nice optimise transport flows to improve air quality?**
 
-## From the internship to the open-data study
+I extended the study to all 51 municipalities in the metropolitan area. I examined commuting patterns, hourly AtmoSud observations and weather data to assess whether changing delivery times could help.
 
-My 2025 internship at IMREDD focused on transport flows. In 2026 I returned to the question using open data. I tested how changing delivery times could affect exposure along the Promenade des Anglais while keeping delivery volume constant.
+In a scenario with 100 hypothetical deliveries, 30 move by up to two hours. Schedules selected with 2024 winds reduce the simulated residential tracer index by 14.1% when tested with 2025 winds. Measuring the effect on actual NO₂ would require a field trial.
 
-## Main finding
+[Manim film, 1 min 55 s](video/nice_traffic_pollution_video.mp4) · [Captions](video/nice_traffic_pollution_video.en.vtt) · [LaTeX](report/report.tex) · [Python](analyse.py) · [Sources](SOURCES.md) · [Version française](https://github.com/Ashraf-Parasha/flux-pollution-nice)
 
-In the simulation, rescheduling deliveries between **5 am and 10 pm** reduces exposure to local emissions near homes by **36.7%**. Over the same period, average NO₂ at the roadside monitor **rises by 8.1%**. The measures cover different locations and sources. A field trial should track both before recommending changes to delivery times.
+The [film source](film/README.md) uses the results from this study. The [previous analysis](archive/initial-study/) is archived separately.
 
-## Data and sources (free, no registration)
+## Reproducing the study
 
-- **Pollution**: hourly AtmoSud measurements at the Nice Promenade des Anglais (traffic) and Nice Arson (urban
-  background) stations, 2019-2026, via the public [OpenAQ archive on AWS](https://registry.opendata.aws/openaq/).
-- **Weather**: [NOAA GFS](https://registry.opendata.aws/noaa-gfs-bdp-pds/) model analyses (10 m wind,
-  boundary-layer height) and the [NOAA GHCN-Daily](https://registry.opendata.aws/noaa-ghcn/) station at Nice airport.
-- **Traffic**: TMJA (annual average daily traffic) on the national road network 2022-2024 (French Ministry of
-  Transport), via the `Pat0beur/Dataset` mirror.
-- **Activities and roads**: [Overture Maps](https://overturemaps.org) (open licence).
+Run the following commands in a Python 3.12 virtual environment from the repository root.
 
-The dataset contains no local hourly traffic counts on the Promenade. NO₂ is an indirect indicator of traffic and also depends on weather and emissions per vehicle.
+    python -m pip install -r requirements.txt
+    python analyse.py
+    python figures.py
+    python verifier.py
 
-## Method
+The scripts run offline after installation. The files under `data/` hold the input extracts. The analysis produces 33 timing scenarios in `resultats.json`, the allocation matrix in `affectation.csv` and 2025 hourly forecasts in `previsions.csv`. The reference scenario is `2_30`. Both language editions use identical Python variable and file names.
 
-1. **Time series** (`series.py`): MSTL decomposition (24 h and 168 h cycles), log-linear weather-adjustment
-   regression (ventilation, rain, temperature, calendar, Newey-West errors), lockdown effects,
-   SARIMAX(1,0,0)×(1,0,0)₁₂ forecast up to 2030.
-2. **PDE** (`pde_optim.py`): 1D advection-diffusion across the Promenade, driven by the breeze and the boundary
-   layer, implicit upwind Euler scheme (M-matrix, guaranteed positivity); discrete Green's function; **inverse
-   problem** by regularised non-negative least squares to recover the hourly emission profile (R² 0.91).
-3. **Optimisation** (`pde_optim.py`): linear programme (HiGHS) that distributes deliveries between hourly slots
-   to minimise exposure, under volume, capacity and authorised-hours constraints.
-4. **Scenarios** (`scenarios.py`): A8 flows, 2030 NO₂ depending on the levers, activity map.
-
-## Results
-
-| Indicator | Value |
-|---|---|
-| Mean NO₂ at the Promenade station | 37.1 µg/m³ in 2019 and **18.3 µg/m³** for the available part of 2026 through 22 November |
-| Weather-adjusted trend | **−10.1% per year** (95% interval from −11.2% to −8.9%) |
-| Daily traffic on the A8 near Nice in 2024 | 83,427 vehicles per day, up 1.9% year on year |
-| First lockdown in 2020 | NO₂ fell by 57%, PM₂.₅ showed no significant change and ozone rose by 16% |
-| Traffic share of roadside NO₂ | The scenarios assume 57%. Several activities slowed simultaneously during lockdown. |
-| SARIMAX projection for 2030 | **12.3 µg/m³** if the trend continues, or 10.8 µg/m³ under the combined scenario |
-| Deliveries from 5 am to 10 pm on the Promenade | **−36.7%** local exposure near homes and **+8.1%** roadside NO₂ |
-
-### Forecast validation
-
-The two SARIMAX fits converged after 75 and 82 iterations. The script stops if either fit fails to converge. Mean absolute error was 1.06 µg/m³ across the 21 available test months in 2025 and 2026. Only 16 had an observation one year earlier. On these **16 matched months**, the model error was **0.93 µg/m³**, compared with **2.41 µg/m³** when using the previous year’s value.
-
-![Activities and road network of Nice](figures/activity_map.png)
-
-## Limitations
-
-- Traffic is not measured directly but read through NO₂.
-- The PDE is one-dimensional (cross-section of the Promenade).
-- The share of deliveries in emissions (30%) is an assumption, tested between 20 and 40%.
-- The forecast extends a trend that will eventually flatten.
-
-Details in part 6 of the report.
-
-## Reproduce
-
-```bash
-pip install -r requirements.txt
-# Use the supplied observations through 22 November 2026.
-# Run python download.py only to refresh the data for a new study.
-python series.py        # time series -> results.json, tables/, report/data/
-python pde_optim.py     # PDE, inverse problem, optimisation (about 1 min)
-python scenarios.py     # 2030 scenarios, figures/activity_map.pdf
-python figure_readme.py # figure of this README
-cd report && pdflatex report.tex && pdflatex report.tex
-```
-
-Video (optional, Manim):
-
-```bash
-cd video
-manim -r 1920,1080 --fps 30 -o nice_traffic_en scene_nice_traffic.py Video
-python music.py 195     # soundtrack synthesised with NumPy, royalty-free -> music.wav
-ffmpeg -i media/videos/scene_nice_traffic/1080p30/nice_traffic_en.mp4 -i music.wav \
-       -c:v copy -c:a aac -shortest nice_traffic_pollution_video.mp4
-```
-
-## Repository structure
-
-| File | Role |
-|---|---|
-| `download.py` | Download of OpenAQ measurements, GFS and GHCN weather, Overture Maps |
-| `series.py` | MSTL, weather adjustment, lockdowns, SARIMAX |
-| `pde_optim.py` | Advection-diffusion PDE, inverse problem, linear programme for deliveries |
-| `scenarios.py` | 2030 scenarios and activity map |
-| `figure_readme.py` | Header figure of this README |
-| `data/` | Prepared data (pollution, weather, traffic, places and roads) |
-| `tables/` | Weather regression coefficients and the discrete Green's function |
-| `video/` | Explainer video, its scene and its soundtrack |
-| `report/` | LaTeX source of the report and the data of its figures |
-| `nice_traffic_pollution_report.pdf` | 15-page report |
-
----
-
-Bilal Ashraf · Master's Degree in Mathematical Engineering, Université Côte d'Azur
+Run `pdflatex report.tex` twice in `report/` to compile the illustrated report. The plots are already in `report/figures/`. Update the text and captions if the observations change.
